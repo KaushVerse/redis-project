@@ -1,15 +1,7 @@
-import { createClient } from "redis";
+import { createRedisClient, withRedisHelpers } from "@kaushverse/redis-core";
 
-export const redis = createClient({
+export const redis = createRedisClient({
   url: process.env.REDIS_URL,
 });
 
-redis.on("connect", () => {
-  console.log("🔴 Redis Connected");
-});
-
-redis.on("error", (err) => {
-  console.error("Redis Error", err);
-});
-
-await redis.connect();
+export const cache = withRedisHelpers(redis);

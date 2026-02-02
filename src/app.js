@@ -6,9 +6,10 @@ import routes from "./routes/routes.js";
 
 const app = express();
 
-app.use(rateLimiter);
-app.use("/api", routes);
+app.use(express.json());
+app.use(rateLimiter({ limit: 5, windowSec: 60 }));
+app.use("/users", routes);
 
-app.listen(3000, () => {
-  console.log("🚀 Server running on 3000");
+app.listen(5000, () => {
+  console.log("🚀 Server running on http://localhost:5000");
 });
